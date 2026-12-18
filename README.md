@@ -1,11 +1,11 @@
-# Task 2 – Write Verilog (Digital Controller, simulated)
+# Task 2 - Write Verilog (Digital Controller, simulated)
 
 All data is **synthetic** (fictional practice case). No credentials or personal data.
 
 ## What it does
-`src/controller.v` implements the Task 1 truth table in Verilog:
+`controller.v` implements the Task 1 truth table in Verilog:
 
-`out <= (NOT reset) AND enable AND input_a AND input_b`  (sampled on rising clock edge)
+`out <= (NOT reset) AND enable AND input_a AND input_b` (sampled on rising clock edge)
 
 ## Design decisions / assumptions
 1. Reset is **synchronous, active-high, highest priority** (same as Task 1).
@@ -13,19 +13,19 @@ All data is **synthetic** (fictional practice case). No credentials or personal 
 3. Inputs are single bits. Unknown (`x`) inputs are not replaced; they propagate to the output so a missing input is visible, not hidden.
 4. No timing, setup/hold or asynchronous-reset modelling.
 
-## Files
-- `src/controller.v` – design
-- `sim/tb_controller.v` – self-checking testbench (16 rows from `practice-data.csv` + 2 extra cases)
-- `input/` – original CSVs, unchanged
-- `validation.csv` – tests with expected, observed, pass/fail, evidence
-- `sim/simulation_log.txt` – simulator output (evidence)
+## Files (all in the repo root)
+- `controller.v` - design
+- `tb_controller.v` - self-checking testbench (16 rows from `practice-data.csv` + 2 extra cases)
+- `validation.csv` - tests with expected, observed, pass/fail, evidence
+- `Simulation_log.txt` - simulator output (evidence)
+- `practice-data.csv`, `data-dictionary.csv`, `validation-template.csv` - original input files, unchanged
 
 ## How to run
-Icarus Verilog: `iverilog -o sim.out src/controller.v sim/tb_controller.v && vvp sim.out`
-Or paste both files into EDA Playground (Icarus Verilog, tick "Open EPWave after run").
+Simulated on EDA Playground using Icarus Verilog 12.0 (compile options `-Wall -g2012`). Paste `tb_controller.v` into the testbench box and `controller.v` into the design box, then click Run.
+Or locally: `iverilog -g2012 -o sim.out controller.v tb_controller.v && vvp sim.out`
 
 ## Results
-See `sim/simulation_log.txt` and `validation.csv`.
+All 16 practice rows plus the missing-input and reset-priority tests passed. Log ends with `ALL TESTS PASSED`. See `Simulation_log.txt` and `validation.csv`.
 
 ## Limitations
 - Functional simulation only; no synthesis or timing analysis.
