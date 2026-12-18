@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (reset=0 enable=1 a=1 b=1),out=1 after clock edge,,,Paste PASS line from simulation log / screenshot of waveform
+T02,Missing or empty input (input_b unknown x),out=x (not silently 0 or 1),,,Paste log line "missing input_b (x)"
+T03,Constraint violation (reset asserted while all inputs=1),out=0 (reset has priority),,,Paste log line "reset priority"

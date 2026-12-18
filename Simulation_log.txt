@@ -1,0 +1,23 @@
+[2026-12-18 07:48:35 UTC] iverilog '-Wall' '-g2012' design.sv testbench.sv  && unbuffer vvp a.out  
+VCD info: dumpfile controller.vcd opened for output.
+PASS practice row: reset=0 en=0 a=0 b=0 out=0 (exp 0)
+PASS practice row: reset=0 en=0 a=0 b=1 out=0 (exp 0)
+PASS practice row: reset=0 en=0 a=1 b=0 out=0 (exp 0)
+PASS practice row: reset=0 en=0 a=1 b=1 out=0 (exp 0)
+PASS practice row: reset=0 en=1 a=0 b=0 out=0 (exp 0)
+PASS practice row: reset=0 en=1 a=0 b=1 out=0 (exp 0)
+PASS practice row: reset=0 en=1 a=1 b=0 out=0 (exp 0)
+PASS practice row: reset=0 en=1 a=1 b=1 out=1 (exp 1)
+PASS practice row: reset=1 en=0 a=0 b=0 out=0 (exp 0)
+PASS practice row: reset=1 en=0 a=0 b=1 out=0 (exp 0)
+PASS practice row: reset=1 en=0 a=1 b=0 out=0 (exp 0)
+PASS practice row: reset=1 en=0 a=1 b=1 out=0 (exp 0)
+PASS practice row: reset=1 en=1 a=0 b=0 out=0 (exp 0)
+PASS practice row: reset=1 en=1 a=0 b=1 out=0 (exp 0)
+PASS practice row: reset=1 en=1 a=1 b=0 out=0 (exp 0)
+PASS practice row: reset=1 en=1 a=1 b=1 out=0 (exp 0)
+PASS missing input_b (x): reset=0 en=1 a=1 b=x out=x (exp x)
+PASS reset priority: reset=1 en=1 a=1 b=1 out=0 (exp 0)
+ALL TESTS PASSED
+testbench.sv:37: $finish called at 186000 (1ps)
+Done
